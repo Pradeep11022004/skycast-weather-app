@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Build folders
+dist/
+build/
+
+
+## Screenshot
+![Weather App] (assets/images/screenshot.png)
+
+
+# VS Code settings
+.vscode/

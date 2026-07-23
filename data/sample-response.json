@@ -1,0 +1,19 @@
+{
+  "name": "Erode",
+  "main": {
+    "temp": 32.5,
+    "feels_like": 34.1,
+    "humidity": 60,
+    "pressure": 1012
+  },
+  "wind": {
+    "speed": 3.6
+  },
+  "weather": [
+    {
+      "main": "Clouds",
+      "description": "scattered clouds",
+      "icon": "03d"
+    }
+  ]
+}

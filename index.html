@@ -1,0 +1,108 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkyCast | Weather App</title>
+  <meta name="description" content="Modern weather app with real-time conditions and 5-day forecast." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body class="theme-light weather-default">
+  <div class="bg-shape bg-shape-1" aria-hidden="true"></div>
+  <div class="bg-shape bg-shape-2" aria-hidden="true"></div>
+
+  <main class="app">
+    <section class="glass-card weather-card">
+      <header class="top-bar">
+        <div>
+          <p class="eyebrow">Realtime Forecast</p>
+          <h1>SkyCast</h1>
+        </div>
+
+        <div class="top-actions">
+          <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle dark mode">
+            <i class="ri-sun-line"></i>
+          </button>
+        </div>
+      </header>
+
+      <form id="searchForm" class="search-bar" autocomplete="off">
+        <label for="cityInput" class="sr-only">Search city</label>
+        <i class="ri-search-line" aria-hidden="true"></i>
+        <input id="cityInput" name="city" type="text" placeholder="Search city (e.g. Mumbai, London)" required />
+        <button type="submit" class="btn">Search</button>
+        <button id="locationBtn" type="button" class="btn btn-secondary">Use My Location</button>
+      </form>
+
+      <div id="status" class="status" aria-live="polite">
+        <div id="loader" class="loader hidden"></div>
+        <p id="errorMessage" class="error hidden"></p>
+      </div>
+
+      <section class="current-weather fade-in" id="currentWeather">
+        <div class="current-main">
+          <div>
+            <h2 id="cityName">--</h2>
+            <p id="dateTime" class="muted">--</p>
+            <p id="weatherDescription" class="description">--</p>
+          </div>
+          <img id="weatherIcon" src="" alt="Weather icon" class="weather-icon hidden" />
+        </div>
+
+        <div class="temp-wrap">
+          <p id="temperature" class="temperature">--°C</p>
+          <p id="feelsLike" class="muted">Feels like --°C</p>
+        </div>
+
+        <div class="metrics">
+          <article class="metric-item">
+            <i class="ri-water-percent-line"></i>
+            <div>
+              <p class="metric-label">Humidity</p>
+              <p id="humidity" class="metric-value">--%</p>
+            </div>
+          </article>
+          <article class="metric-item">
+            <i class="ri-windy-line"></i>
+            <div>
+              <p class="metric-label">Wind</p>
+              <p id="windSpeed" class="metric-value">-- m/s</p>
+            </div>
+          </article>
+          <article class="metric-item">
+            <i class="ri-eye-line"></i>
+            <div>
+              <p class="metric-label">Visibility</p>
+              <p id="visibility" class="metric-value">-- km</p>
+            </div>
+          </article>
+          <article class="metric-item">
+            <i class="ri-compass-3-line"></i>
+            <div>
+              <p class="metric-label">Pressure</p>
+              <p id="pressure" class="metric-value">-- hPa</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="forecast-section fade-in">
+        <div class="section-title-row">
+          <h3>5-Day Forecast</h3>
+          <p class="muted small">Daily snapshot near noon</p>
+        </div>
+        <div id="forecastGrid" class="forecast-grid"></div>
+      </section>
+
+      
+    </section>
+  </main>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
+
